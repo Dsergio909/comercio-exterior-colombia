@@ -16,11 +16,11 @@
 
 3. **El café vale más con menos café.** Cuento el capítulo 09 del arancel (café, té y especias). En 2025 las ventas de café crecieron 77,1 % (US$4.315,7 millones de enero a septiembre). El kilo pasó de US$3,04 en 2019 a US$8,02 en 2026, mientras los kilos bajaron de 574,4 a 480,8 miles de toneladas. En 2026 el valor cayó 10,6 % porque se vendió 14,9 % menos volumen.
 
-4. **Seguimos dependiendo de la minería y la energía (petróleo, carbón, oro y otros minerales como el níquel), pero menos que antes.** En 2019 eran el 60,4 % del valor exportado (enero a septiembre). En 2025 bajaron a 46,8 % y en 2026 volvieron a 53,8 %, empujados por el oro. El petróleo y el carbón solos pasaron de 55,7 % a 36,7 %. Agro y alimentos pasó de 18,4 % a 26,0 %.
+4. **Seguimos dependiendo de la minería y la energía (petróleo, carbón, oro y otros minerales como el níquel), pero menos que antes.** En 2019 eran el 60,4 % del valor exportado (enero a septiembre). En 2025 bajaron a 46,8 % y en 2026 volvieron a 53,8 %, empujados por el oro. Entre 2019 y 2026 (enero a septiembre), el petróleo y el carbón solos pasaron de 55,7 % a 36,7 %, y agro y alimentos, de 18,4 % a 26,0 %.
 
 5. **Los microdatos tienen errores que el boletín no muestra, y hay que encontrarlos antes de concluir.**
-   - En 2024, US$16.313,9 millones (32,9 % del año) vienen sin país de destino o con códigos dudosos (Islas Marianas del Norte y Georgias del Sur, que casi no tienen habitantes). Por eso Estados Unidos aparece con US$9.513,9 millones en los microdatos y con US$14.336,8 millones en el boletín, y en los microdatos de ese año queda segundo: el primer «destino» es «sin país». En 2022 pasa lo mismo con el 8,1 % del valor. No comparo destinos usando esos dos años.
-   - El .zip de febrero de 2026 trae metidos otra vez los meses de agosto y septiembre. Si se leen todos los archivos, 2026 quedaría en US$52.179,1 millones, un 23 % inflado.
+   - En 2024, US$16.313,9 millones (32,9 % del año) vienen sin país de destino o con códigos dudosos (Islas Marianas del Norte, y Georgia del Sur y Sandwich del Sur: dos territorios demasiado pequeños para comprar tanto). Por eso Estados Unidos aparece con US$9.513,9 millones en los microdatos y con US$14.336,8 millones en el boletín, y en los microdatos de ese año queda segundo: el primer «destino» es «sin país». En 2022 pasa lo mismo con el 8,1 % del valor. No comparo destinos usando esos dos años.
+   - El .zip de febrero de 2026 trae metidos otra vez los meses de agosto y septiembre de 2026. Si se leen todos los archivos, 2026 quedaría en US$52.179,1 millones, un 23 % inflado.
    - La vía de transporte cambia de codificación desde 2022: en 2023 el 53,7 % del valor queda en «otro modo» o «sin información». Los modos solo se pueden comparar entre 2019 y 2021.
    - Unos meses vienen separados por coma con punto decimal y otros por punto y coma con coma decimal y punto de miles. Leer todos igual multiplica valores por mil.
 
@@ -30,7 +30,7 @@
 
 ## El tablero
 
-Seis páginas: resumen, destinos, productos, departamentos, logística y cuadre con el DANE. Está en [`powerbi/`](powerbi/) como archivo de Power BI (`comercio_exterior.pbix`), como proyecto en texto (`.pbip`, que se puede revisar en git) y como [PDF](powerbi/comercio_exterior.pdf). El proyecto lo arma `scripts/generar_powerbi.py`. El mapa de la página de departamentos es un gráfico de dispersión con la latitud y la longitud de cada departamento, para no depender de Azure Maps ni de una cuenta. Para respetar la reserva del DANE, el tablero no muestra celdas con menos de 3 registros: van a «Otros» (0,5 % del valor en destinos, 0,7 % en departamentos y 0,2 % en logística). Por eso usa tres tablas, una por página: no se pueden cruzar país y departamento, y el capítulo solo está en logística (así, restar una tabla de otra tampoco deja ver uno o dos envíos).
+Seis páginas: resumen, destinos, productos, departamentos, logística y cuadre con el DANE. Está en [`powerbi/`](powerbi/) como archivo de Power BI (`comercio_exterior.pbix`), como proyecto en texto (`.pbip`, que se puede revisar en git) y como [PDF](powerbi/comercio_exterior.pdf). El proyecto lo arma `scripts/generar_powerbi.py`. El mapa de la página de departamentos es un gráfico de dispersión con la latitud y la longitud de cada departamento, para no depender de Azure Maps ni de una cuenta. Para respetar la reserva del DANE, el tablero no muestra celdas con menos de 3 registros: van a «Otros» (0,5 % del valor en destinos, 0,7 % en departamentos y 0,2 % en logística). Por eso los datos van en tres tablas separadas (destinos, departamentos y logística), una para cada una de esas páginas: no se pueden cruzar país y departamento, y el capítulo solo está en logística (así, restar una tabla de otra tampoco deja ver uno o dos envíos).
 
 ![Resumen](capturas/tablero_1_resumen.png)
 
@@ -66,7 +66,7 @@ n8n
 
 ![Flujo 2 de n8n](flujos/diagrama_flujo2_resumen_ia_aprobacion.png)
 
-- **La IA:** `qwen3.5:9b` corriendo en mi PC con Ollama. La comparé con `qwen3.5:4b` usando las cifras reales de septiembre de 2026 ([`docs/prueba_modelos.json`](docs/prueba_modelos.json)): los dos pasaron el control de números 3 de 3 veces, pero el de 9B escribió más claro. Ojo: el control revisa que cada número exista en los datos, no que la frase tenga sentido. En una prueba con datos ficticios la IA escribió «las flores no tuvieron exportaciones» porque el valor redondeaba a 0,0. Ahora esos valores no le llegan a la IA y el control rechaza esa clase de frase, pero puede haber otras lecturas equivocadas: por eso la última palabra la tiene una persona.
+- **La IA:** `qwen3.5:9b` corriendo en mi PC con Ollama. La comparé con `qwen3.5:4b` usando las cifras reales de septiembre de 2026 ([`docs/prueba_modelos.json`](docs/prueba_modelos.json)): los dos pasaron el control de números las 3 veces, pero el de 9B escribió más claro. Ojo: el control revisa que cada número exista en los datos, no que la frase tenga sentido. En una prueba con datos ficticios la IA escribió «las flores no tuvieron exportaciones» porque el valor redondeaba a 0,0. Ahora esos valores no le llegan a la IA y el control rechaza esa clase de frase, pero puede haber otras lecturas equivocadas: por eso la última palabra la tiene una persona.
 - **SQL:** [`sql/`](sql/), 11 archivos numerados y comentados. Hay funciones de ventana (acumulado del año, promedio móvil, ranking, comparación contra el año anterior), concentración (índice Herfindahl) y precio contra volumen.
 - **DAX:** [`dax/medidas.md`](dax/medidas.md). **Diccionario de datos:** [`docs/diccionario_datos.md`](docs/diccionario_datos.md).
 - **Flujos de n8n:** [`flujos/`](flujos/), exportados en JSON.
@@ -100,16 +100,16 @@ python scripts/pipeline.py todo --muestra
 - **Fuente: DANE, www.dane.gov.co.** Estadísticas de Exportaciones (EXPO), catálogos [472](https://microdatos.dane.gov.co/index.php/catalog/472) (2011-2024) y [859](https://microdatos.dane.gov.co/index.php/catalog/859) (2025-2026). Descargados el 4-nov-2026.
 - Coordenadas de los departamentos: DANE, DIVIPOLA en [datos.gov.co](https://www.datos.gov.co/d/gdxc-w37w) (licencia CC BY 4.0), promedio de las cabeceras municipales. Nombres de las subpartidas: Arancel de Aduanas de Colombia ([Decreto 1881 de 2021](https://normograma.dian.gov.co/dian/compilacion/docs/decreto_1881_2021.htm)), resumidos.
 - La licencia del DANE no permite volver a publicar los microdatos. Por eso el repo trae el código y los agregados, nunca los archivos crudos. Tampoco hay NIT ni nombres de empresas: el cargador no lee esas columnas.
-- El código es mío, con licencia MIT.
+- El código tiene licencia MIT.
 
 ## Qué falta
 
-- Importaciones (catálogos 473 y 856) para ver la balanza comercial. Ya está preparado en el esquema; faltan los archivos, unos 2,1 GB.
+- Importaciones (catálogos 473 y 856) para ver la balanza comercial. El esquema ya está preparado; faltan los archivos, unos 2,1 GB.
 - Nombres de todas las subpartidas. Hoy tienen nombre 35 (a 6 dígitos), entre ellas todas las que llegan a las 20 primeras de algún año.
 
 ## Cómo explicarlo en 2 minutos
 
-Quería saber qué exporta Colombia y a quién, con datos oficiales y no con titulares. Bajé los microdatos del DANE, casi 3,7 millones de registros desde 2019, y armé la carga en SQL con controles que comparan cada total con el boletín oficial. Cuadran.
+Quería saber qué exporta Colombia y a quién, con datos oficiales y no con titulares. Bajé los microdatos del DANE, 3,7 millones de registros desde 2019, y armé la carga en SQL con controles que comparan cada total con el boletín oficial. Cuadran.
 
 Lo primero: me di cuenta de que los archivos no son tan limpios como parecen. El formato de los números cambia de un mes a otro, un .zip trae dos meses repetidos y en 2024 un tercio del valor viene sin un país de destino confiable. Si no lo revisas, sacas conclusiones equivocadas, como que a Estados Unidos le vendimos mucho menos en 2024.
 
@@ -119,4 +119,4 @@ Además lo automaticé con n8n. Un flujo revisa cada mañana si el DANE publicó
 
 ## Cómo lo hice
 
-El código lo escribió Claude (IA) con mi dirección. Yo definí la pregunta y las reglas (nada de datos crudos ni de empresas en público, cada cifra contra la fuente, la IA no publica sin mi aprobación), descargué los datos y apruebo cada resumen. El paso a paso, con lo que se encontró y se arregló en cada revisión, está en [`REVISION.md`](REVISION.md).
+El código lo escribió Claude (IA) bajo mi dirección. Yo definí la pregunta y las reglas (nada de datos crudos ni de empresas en público, cada cifra contra la fuente, la IA no publica sin mi aprobación), descargué los datos y apruebo cada resumen. El paso a paso, con lo que se encontró y se arregló en cada revisión, está en [`REVISION.md`](REVISION.md).
