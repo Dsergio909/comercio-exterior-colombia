@@ -34,12 +34,14 @@
 
 Seis páginas: resumen, destinos, productos, departamentos, logística y cuadre con el DANE. Está en [`powerbi/`](powerbi/) como archivo de Power BI (`comercio_exterior.pbix`), como proyecto en texto (`.pbip`, que se puede revisar en git) y como [PDF](powerbi/comercio_exterior.pdf). El proyecto lo arma `scripts/generar_powerbi.py`. El mapa de la página de departamentos es un gráfico de dispersión con la latitud y la longitud de cada departamento, para no depender de Azure Maps ni de una cuenta. Para respetar la reserva del DANE, el tablero no muestra celdas con menos de 3 registros: van a «Otros» (0,5 % del valor en destinos, 0,7 % en departamentos y 0,2 % en logística). Por eso los datos van en tres tablas separadas (destinos, departamentos y logística), una para cada una de esas páginas: no se pueden cruzar país y departamento, y el capítulo solo está en logística (así, restar una tabla de otra tampoco deja ver uno o dos envíos).
 
+Ojo con el PDF y con las imágenes de abajo: en destinos, productos y departamentos (páginas 2 a 4) no hay un año elegido, así que suman todo, de enero de 2019 a septiembre de 2026. Los US$94.527,5 millones de Estados Unidos son de casi ocho años, no de uno. Lo mismo pasa en la tabla de productos de logística. En el archivo de Power BI eliges el año arriba. Y en la página de productos el precio por kilo del oro es el de todo el capítulo 71, no el del oro en bruto.
+
 ![Resumen](capturas/tablero_1_resumen.png)
 
-| Destinos (2026) | Productos (2026) |
+| Destinos (2019 a sept. 2026) | Productos (2019 a sept. 2026) |
 |---|---|
 | ![Destinos](capturas/tablero_2_destinos.png) | ![Productos](capturas/tablero_3_productos.png) |
-| **Departamentos** | **Logística** |
+| **Departamentos (2019 a sept. 2026)** | **Logística** |
 | ![Departamentos](capturas/tablero_4_departamentos.png) | ![Logística](capturas/tablero_5_logistica.png) |
 
 ![Cuadre con el DANE](capturas/tablero_6_cuadre_dane.png)
@@ -47,6 +49,8 @@ Seis páginas: resumen, destinos, productos, departamentos, logística y cuadre 
 ## Las cifras cuadran con la fuente
 
 Cada vez que se cargan datos, `sql/04_control_calidad.sql` compara mis totales con los boletines técnicos del DANE. Hoy cuadran las 13 cifras que se pueden comparar, con diferencias entre 0,0 % y 0,46 % (el DANE revisa cifras después del boletín). La tabla completa, con el enlace a cada boletín, está en [`datos/agregados/control_vs_boletin.csv`](datos/agregados/control_vs_boletin.csv).
+
+En esa tabla falta 2021 porque, cuando la armé, el enlace que tenía de ese boletín no abría. Lo comparé después, aparte: el [boletín de 2021](https://www.dane.gov.co/files/investigaciones/boletines/exportaciones/boletin_exportaciones_dic21.pdf) dice US$41.224,0 millones y mi cálculo da US$41.390,0 millones, 0,4 % más.
 
 ## Cómo funciona
 

@@ -31,7 +31,7 @@ por_periodo AS (
                                      = CAST(right(r.periodo, 2) AS INTEGER) - CAST(substr(r.periodo, 6, 2) AS INTEGER) + 1
            END AS completo
     FROM ref_cifras_oficiales r
-    -- Las filas «destino_...» (ej. Estados Unidos 2024) son cifras de referencia para el
+    -- Las filas «destino_...» (ej. Estados Unidos 2024) y «anual_aparte» (2021) son cifras de referencia para el
     -- README y sus pruebas, no totales: no entran en este cuadre.
     WHERE r.tipo IN ('anual', 'mes', 'acumulado')
 )

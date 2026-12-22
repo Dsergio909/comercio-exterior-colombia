@@ -68,6 +68,13 @@ def otros_pct(tabla, dim, codigo):
                       f"FROM read_parquet('{ruta}')").fetchall()[0][0]
 
 
+def total_destino(pais):
+    """Lo que muestra la página de destinos sin elegir año: todo el periodo de destinos.parquet."""
+    import duckdb
+    ruta = (RAIZ / "datos" / "powerbi" / "destinos.parquet").as_posix()
+    return duckdb.sql(f"SELECT sum(fob_usd) / 1e6 FROM read_parquet('{ruta}') WHERE pais = '{pais}'").fetchall()[0][0]
+
+
 def minero(d, anio):
     g = d["grupos"].loc[anio]
     return g.get("Combustibles", 0) + g.get("Oro y piedras", 0) + g.get("Minería", 0)
@@ -121,6 +128,11 @@ CASOS = {
     "vía 2023": lambda d: f"en 2023 el {es(d['via'].loc[2023, 'sin_modo_claro_pct'])} % del valor",
     "cuadre": lambda d: f"cuadran las {int((d['boletin'].resultado == 'ok').sum())} cifras",
     "cuadre máximo": lambda d: f"entre 0,0 % y {es(d['boletin'].diferencia_pct.abs().max(), 2)} %",
+    "2021 aparte": lambda d: (lambda b, c: f"dice US${es(b)} millones y mi cálculo da US${es(c)} millones, {es(100 * (c / b - 1))} % más")(
+        float(pd.read_csv(RAIZ / "datos" / "referencia" / "cifras_oficiales_dane.csv", dtype=str)
+              .query("tipo == 'anual_aparte' and periodo == '2021'").valor_musd.iloc[0]),
+        leer("a_anual").set_index("anio").loc[2021, "expo_fob_musd"]),
+    "tablero sin año": lambda d: f"Los US${es(total_destino('USA'))} millones de Estados Unidos son de casi ocho años",
 }
 
 
