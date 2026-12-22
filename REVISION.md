@@ -263,3 +263,20 @@ Las cifras del README no cambian, salvo la frase de la reserva: «Otros» pasa a
 ## Tercera vuelta de la nube (5-nov, 12:50 a 13:00)
 
 La nube encontró que en Power BI, al filtrar un capítulo, también se ven sus filas de «Otras vías» (X), y al filtrar una vía, sus filas de «Otros capítulos» (OT). `11_powerbi.sql` y `revisar_restas.py` no las contaban como visibles: `a_capitulos_anual` menos logística dejaba ver 1 o 2 envíos en 27 casos (7 de un solo envío, hasta US$81.000). La nube corrigió el SQL, `revisar_restas.py` y el README, y agregó una prueba (capítulo 96) que falla con `8cdb346`. En el PC: merge normal de `claude/revision-nube`, 96 pruebas en verde, pipeline con los datos reales (13 cifras del boletín cuadran, 23 archivos con 3 registros o más, las 12 restas en 0) y «Otros» en logística 0,2211 % (32.425 filas), igual que lo que midió la nube (0,22 %). Las cifras del README no cambian (dice 0,2 %). Se regeneraron el `.pbix`, el PDF (6 páginas limpias) y las capturas.
+
+## Corrección del oro (22-dic-2026)
+
+Una revisión de todo el portafolio encontró que la conclusión principal estaba mal: el README decía que el oro subió «por precio, no por volumen».
+
+| Qué estaba mal | Qué se hizo |
+|---|---|
+| El precio y los kilos salían de todo el capítulo 71 (oro, piedras y joyas). En 2026 el oro en bruto es el 96,4 % del valor de ese capítulo, pero solo el 21,1 % de los kilos. Los kilos que bajaron 7,9 % eran de los otros productos | Vista nueva `a_oro_bruto` (`sql/09_logistica.sql`) solo con la subpartida 7108120000, y su CSV. Las cifras del README y la gráfica `g3` salen de ahí |
+| «Con 7,9 % menos kilos» y «el precio subió 107,7 %» | De enero a septiembre, de 2025 a 2026: la cantidad subió 30,1 % (de 41.932,6 a 54.571,2 kilos), el precio por kilo 49,6 % y el valor 94,7 % |
+| «Contra 2019, los kilos solo por 1,1» | Valor por 5,4, precio por 3,4 y kilos por 1,6 |
+| «El oro aporta 8,0 puntos» (era el capítulo 71) | El oro en bruto aporta 7,9. Donde esta bitácora dice 8,0, es el capítulo completo |
+| Las capturas de destinos y productos decían «(2026)», pero suman 2019 a septiembre de 2026 | Corregido el título y explicado en el README, junto al enlace del PDF. El tablero no se cambió |
+| No se explicaba por qué falta 2021 en el cuadre | El enlace que se probó el 4-nov daba error 404. El boletín está en otra dirección: dice US$41.224,0 millones y el cálculo da 41.390,0 (0,4 % más). Se comparó aparte: no entra en las 13 cifras del cuadre ni en el tablero |
+
+**Comprobado:** se volvió a exportar todo con la base real. Los otros 20 CSV de `datos/agregados/` salieron idénticos. `a_subpartidas_top.csv` trae las toneladas redondeadas (0,0419 y 0,0546 miles): con esas da 30,3 % y 49,4 %; con los kilos completos, 30,1 % y 49,6 %. Pruebas: 100 en verde (eran 96).
+
+**Falta en el tablero (hay que abrir Power BI):** que las páginas 2 a 4 digan el periodo o abran en 2026, y que la de productos no muestre el precio por kilo del capítulo 71 como si fuera el del oro.
