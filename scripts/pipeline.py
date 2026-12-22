@@ -60,7 +60,7 @@ AGREGADOS_PUBLICOS = [
     "a_capitulos_anual", "a_grupos_anual", "a_subpartidas_top", "a_concentracion_productos",
     "a_contribucion_crecimiento",
     "a_departamentos_anual", "a_departamento_producto_principal", "a_logistica_anual",
-    "a_precio_volumen_capitulo", "control_vs_boletin", "control_calidad", "control_pais_dudoso", "control_via",
+    "a_precio_volumen_capitulo", "a_oro_bruto", "control_vs_boletin", "control_calidad", "control_pais_dudoso", "control_via",
 ]
 
 # Reserva del DANE: cuántos registros hay detrás de cada fila de los archivos que no

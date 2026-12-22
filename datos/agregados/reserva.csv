@@ -15,6 +15,7 @@ agregados/a_departamentos_anual.csv,247,3,0.0596
 agregados/a_departamento_producto_principal.csv,29,4,0.0
 agregados/a_logistica_anual.csv,63,6,0.0011
 agregados/a_precio_volumen_capitulo.csv,771,3,0.0002
+agregados/a_oro_bruto.csv,8,170,
 agregados/control_vs_boletin.csv,19,23870,
 agregados/control_calidad.csv,9,3706749,
 agregados/control_pais_dudoso.csv,8,36,

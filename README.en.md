@@ -2,7 +2,7 @@
 
 [Versión en español](README.md) · ![Tests](https://github.com/Dsergio909/comercio-exterior-colombia/actions/workflows/pruebas.yml/badge.svg)
 
-> **In 30 seconds:** from January to September 2026 Colombia exported **US$42,301.8 million**, 13.3% more than in 2025, and my calculation matches DANE exactly. Gold rose 91.2% because of price, not volume. I also found errors in the microdata that the bulletin does not show: in 2024 a third of the value has no reliable destination country. **SQL** (DuckDB) · **Power BI** (DAX and Power Query) · **n8n** with local AI and human approval · **tests** in GitHub Actions.
+> **In 30 seconds:** from January to September 2026 Colombia exported **US$42,301.8 million**, 13.3% more than in 2025, and my calculation matches DANE exactly. Gold almost doubled: both the price per kilo (49.6%) and the quantity (30.1%) went up. I also found errors in the microdata that the bulletin does not show: in 2024 a third of the value has no reliable destination country. **SQL** (DuckDB) · **Power BI** (DAX and Power Query) · **n8n** with local AI and human approval · **tests** in GitHub Actions.
 
 What does Colombia export, to whom, from which departments, and how does it change month to month? I answer this using official DANE microdata: 3,706,749 export records from January 2019 to September 2026. I built the data load and quality checks in SQL, the dashboard in Power BI, and two workflows in n8n: one checks if DANE publishes new data, and the other asks a local AI for a monthly summary that I approve before publishing.
 
@@ -12,7 +12,9 @@ What does Colombia export, to whom, from which departments, and how does it chan
 
 1. **2026 is on track to be a strong year.** From January to September, Colombia exported US$42,301.8 million FOB, 13.3% more than in the same months of 2025. It is the highest value for this period since 2022 (US$43,492.6 million). My calculation matches the exact figure in the DANE bulletin.
 
-2. **Gold explains most of the increase, driven by price rather than volume.** Of the 13.3 points of export growth, gold contributes 8.0, oil and coal 5.7, and coffee subtracts 1.2. From January to September 2026, gold and precious stones totaled US$6,294.2 million, 91.2% more than in 2025, but with 7.9% fewer kilos. The implicit price per kilo rose 107.7%. Compared to 2019, gold value multiplied by 4.6 while kilos only multiplied by 1.1. That is why Italy jumped to third place among destinations: out of US$2,325.0 million we sold them, US$1,799.0 million was gold.
+2. **Gold explains most of the increase. Both price and quantity went up, but price more.** Of the 13.3 points of export growth, gold contributes 7.9, oil and coal 5.7, and coffee subtracts 1.2. From January to September 2026, raw gold totaled US$6,065.4 million, 94.7% more than in 2025. The price per kilo rose 49.6% and the quantity 30.1%: from 41.9 to 54.6 metric tons. Compared to 2019, the value multiplied by 5.4, the price by 3.4 and the kilos by 1.6. That is why Italy jumped to third place among destinations: out of US$2,325.0 million we sold them, US$1,799.0 million was gold and precious stones.
+
+   *Correction: I used to say here that gold had risen because of price, not volume. That was wrong. I had used the kilos of the whole tariff chapter 71 (gold, stones and jewelry), where almost 8 out of 10 kilos are not gold. Now I use only raw gold (subheading 7108120000).*
 
 3. **Coffee is worth more with less coffee.** I count chapter 09 of the tariff (coffee, tea and spices). In 2025, coffee sales grew 77.1% (US$4,315.7 million from January to September). The price per kilo went from US$3.04 in 2019 to US$8.02 in 2026, while volume dropped from 574.4 to 480.8 thousand tons. In 2026, value fell 10.6% because volume sold dropped 14.9%.
 
@@ -24,7 +26,7 @@ What does Colombia export, to whom, from which departments, and how does it chan
    - The mode of transport changes its coding starting in 2022: in 2023, 53.7% of the value falls under "other mode" or "no information." Transport modes can only be compared between 2019 and 2021.
    - Some months are comma-separated with a decimal point, and others are semicolon-separated with a decimal comma and a thousands dot. Reading them all the same way multiplies values by a thousand.
 
-![Gold: value vs. kilos](capturas/g3_oro_precio_vs_volumen.png)
+![Raw gold: value, price per kilo and kilos](capturas/g3_oro_precio_vs_volumen.png)
 
 ![Data quality](capturas/g4_calidad_de_datos.png)
 

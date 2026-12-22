@@ -80,21 +80,25 @@ def g2_grupos():
     plt.close(fig)
 
 
-def g3_oro():
-    d = pd.read_csv(AGR / "a_precio_volumen_capitulo.csv", dtype={"capitulo": str})
-    d = d[d.capitulo == "71"].sort_values("anio")
+def g3_oro(nombre_mes: str):
+    # Solo oro en bruto (a_oro_bruto). Con todo el capítulo 71 los kilos no son de oro:
+    # la mayoría son bisutería, plata y otros productos.
+    d = pd.read_csv(AGR / "a_oro_bruto.csv").sort_values("anio")
     base = d.iloc[0]
     fig, ax = plt.subplots(figsize=(8, 4.2))
-    ax.plot(d.anio, 100 * d.fob_musd / base.fob_musd, color=ACENTO, lw=2.5, marker="o", label="Valor en dólares")
-    ax.plot(d.anio, 100 * d.miles_ton / base.miles_ton, color=GRIS, lw=2, marker="o", label="Kilos exportados")
+    for col, nombre, color, lw in [("fob_musd", "Valor en dólares", ACENTO, 2.5),
+                                   ("usd_por_kilo", "Precio por kilo", GRIS_OSCURO, 2),
+                                   ("toneladas", "Kilos exportados", GRIS, 2)]:
+        indice = 100 * d[col] / base[col]
+        ax.plot(d.anio, indice, color=color, lw=lw, marker="o", label=nombre)
+        ax.text(d.anio.iloc[-1] + 0.1, indice.iloc[-1], miles(indice.iloc[-1], 0),
+                color=ACENTO if color == ACENTO else GRIS_OSCURO, va="center", fontsize=9)
     ax.axhline(100, color="#e1e5e3", lw=1, zorder=0)
-    ult = d.iloc[-1]
-    ax.text(ult.anio + 0.1, 100 * ult.fob_musd / base.fob_musd, miles(100 * ult.fob_musd / base.fob_musd, 0), color=ACENTO, va="center", fontsize=9)
-    ax.text(ult.anio + 0.1, 100 * ult.miles_ton / base.miles_ton, miles(100 * ult.miles_ton / base.miles_ton, 0), color=GRIS_OSCURO, va="center", fontsize=9)
-    ax.set_title(f"Oro y piedras preciosas (capítulo 71). Índice {int(base.anio)} = 100")
+    ax.set_ylim(bottom=0)
+    ax.set_title(f"Oro en bruto: subieron el precio y la cantidad. Índice {int(base.anio)} = 100")
     ax.legend(frameon=False, loc="upper left")
     ax.set_xticks(d.anio)
-    pie(fig)
+    pie(fig, f"Fuente: DANE, www.dane.gov.co (microdatos EXPO), subpartida 7108120000, enero a {nombre_mes} de cada año. Cálculos propios.")
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     fig.savefig(SALIDA / "g3_oro_precio_vs_volumen.png")
     plt.close(fig)
@@ -129,6 +133,6 @@ if __name__ == "__main__":
     hasta = int(pd.read_csv(AGR / "a_anual_comparable.csv").hasta_mes.iloc[0])
     g1_anual(hasta, meses[hasta - 1])
     g2_grupos()
-    g3_oro()
+    g3_oro(meses[hasta - 1])
     g4_calidad()
     print("Gráficas en", SALIDA.relative_to(RAIZ))

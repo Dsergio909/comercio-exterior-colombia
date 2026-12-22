@@ -2,7 +2,7 @@
 
 [English version](README.en.md) · ![Pruebas](https://github.com/Dsergio909/comercio-exterior-colombia/actions/workflows/pruebas.yml/badge.svg)
 
-> **En 30 segundos:** de enero a septiembre de 2026 Colombia exportó **US$42.301,8 millones**, 13,3 % más que en 2025, y mi cálculo cuadra exacto con el DANE. El oro subió 91,2 % por precio, no por volumen. Además encontré errores en los microdatos que el boletín no muestra: en 2024 un tercio del valor viene sin un país de destino confiable. **SQL** (DuckDB) · **Power BI** (DAX y Power Query) · **n8n** con IA local y aprobación humana · **pruebas** en GitHub Actions.
+> **En 30 segundos:** de enero a septiembre de 2026 Colombia exportó **US$42.301,8 millones**, 13,3 % más que en 2025, y mi cálculo cuadra exacto con el DANE. El oro casi se duplicó: subieron el precio por kilo (49,6 %) y la cantidad (30,1 %). Además encontré errores en los microdatos que el boletín no muestra: en 2024 un tercio del valor viene sin un país de destino confiable. **SQL** (DuckDB) · **Power BI** (DAX y Power Query) · **n8n** con IA local y aprobación humana · **pruebas** en GitHub Actions.
 
 ¿Qué exporta Colombia, a quién, desde qué departamentos, y cómo cambia mes a mes? Lo respondo con los microdatos oficiales del DANE: 3.706.749 registros de exportación, de enero de 2019 a septiembre de 2026. Hice la carga y los controles en SQL, el tablero en Power BI, y dos flujos en n8n: uno vigila si el DANE publica datos nuevos y otro le pide a una IA local un resumen del mes que yo apruebo antes de publicarlo.
 
@@ -12,7 +12,9 @@
 
 1. **2026 va para ser un año fuerte.** De enero a septiembre Colombia exportó US$42.301,8 millones FOB, 13,3 % más que en los mismos meses de 2025. Es el valor más alto para ese periodo desde 2022 (US$43.492,6 millones). Mi cálculo da exactamente la misma cifra del boletín del DANE.
 
-2. **El oro explica la mayor parte de la subida, y es por precio, no por volumen.** De los 13,3 puntos que crecieron las exportaciones, el oro aporta 8,0, el petróleo y el carbón 5,7, y el café resta 1,2. De enero a septiembre de 2026 el oro y las piedras preciosas sumaron US$6.294,2 millones, 91,2 % más que en 2025, pero con 7,9 % menos kilos. El precio implícito por kilo subió 107,7 %. Contra 2019, el valor del oro se multiplicó por 4,6 y los kilos solo por 1,1. Por eso Italia saltó al tercer puesto de destinos: de US$2.325,0 millones que le vendimos, US$1.799,0 millones fueron oro.
+2. **El oro explica la mayor parte de la subida. Subieron el precio y la cantidad, pero más el precio.** De los 13,3 puntos que crecieron las exportaciones, el oro aporta 7,9, el petróleo y el carbón 5,7, y el café resta 1,2. De enero a septiembre de 2026 el oro en bruto sumó US$6.065,4 millones, 94,7 % más que en 2025. El precio por kilo subió 49,6 % y la cantidad 30,1 %: de 41,9 a 54,6 toneladas. Contra 2019, el valor se multiplicó por 5,4, el precio por 3,4 y los kilos por 1,6. Por eso Italia saltó al tercer puesto de destinos: de US$2.325,0 millones que le vendimos, US$1.799,0 millones fueron oro y piedras preciosas.
+
+   *Corrección: antes escribí aquí que el oro había subido por precio y no por volumen. Estaba mal. Había usado los kilos de todo el capítulo 71 (oro, piedras y joyas), y ahí casi 8 de cada 10 kilos no son oro. Ahora uso solo el oro en bruto (subpartida 7108120000).*
 
 3. **El café vale más con menos café.** Cuento el capítulo 09 del arancel (café, té y especias). En 2025 las ventas de café crecieron 77,1 % (US$4.315,7 millones de enero a septiembre). El kilo pasó de US$3,04 en 2019 a US$8,02 en 2026, mientras los kilos bajaron de 574,4 a 480,8 miles de toneladas. En 2026 el valor cayó 10,6 % porque se vendió 14,9 % menos volumen.
 
@@ -24,7 +26,7 @@
    - La vía de transporte cambia de codificación desde 2022: en 2023 el 53,7 % del valor queda en «otro modo» o «sin información». Los modos solo se pueden comparar entre 2019 y 2021.
    - Unos meses vienen separados por coma con punto decimal y otros por punto y coma con coma decimal y punto de miles. Leer todos igual multiplica valores por mil.
 
-![Oro: valor contra kilos](capturas/g3_oro_precio_vs_volumen.png)
+![Oro en bruto: valor, precio por kilo y kilos](capturas/g3_oro_precio_vs_volumen.png)
 
 ![Calidad de los datos](capturas/g4_calidad_de_datos.png)
 

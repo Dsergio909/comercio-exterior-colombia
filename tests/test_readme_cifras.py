@@ -34,6 +34,7 @@ def leer(nombre, **kw):
 def d():
     comp = leer("a_anual_comparable").set_index("anio")
     pv = leer("a_precio_volumen_capitulo", dtype={"capitulo": str})
+    bruto = leer("a_oro_bruto").set_index("anio")
     cap = leer("a_capitulos_anual", dtype={"capitulo": str})
     grupos = leer("a_grupos_anual").pivot(index="anio", columns="grupo", values="participacion_pct").fillna(0)
     dudoso = leer("control_pais_dudoso").set_index("anio")
@@ -48,8 +49,8 @@ def d():
 
 
 def oro(d, anio):
-    f = d["pv"]
-    return f[(f.capitulo == "71") & (f.anio == anio)].iloc[0]
+    """Solo oro en bruto (subpartida 7108120000), no todo el capítulo 71."""
+    return d["bruto"].loc[anio]
 
 
 def cafe(d, anio):
@@ -74,18 +75,25 @@ def minero(d, anio):
 
 CASOS = {
     "contribución al crecimiento": lambda d: (lambda c: f"De los {es(c.variacion_total_pct.iloc[0])} puntos que crecieron las exportaciones, el oro aporta "
-                                              f"{es(c.query(Q('capitulo', '71')).contribucion_pp.iloc[0])}, el petróleo y el carbón "
+                                              f"{es(oro(d, 2026).contribucion_pp)}, el petróleo y el carbón "
                                               f"{es(c.query(Q('capitulo', '27')).contribucion_pp.iloc[0])}, y el café resta "
                                               f"{es(abs(c.query(Q('capitulo', '09')).contribucion_pp.iloc[0]))}")(d["contrib"].query("anio == 2026")),
     "total ene-sep 2026": lambda d: f"US$42.301,8 millones" if es(d["comp"].loc[2026, "expo_fob_musd"]) == "42.301,8" else "x",
     "variación 2026": lambda d: es(100 * (d["comp"].loc[2026, "expo_fob_musd"] / d["comp"].loc[2025, "expo_fob_musd"] - 1)) + " % más",
     "ene-sep 2022": lambda d: f"US${es(d['comp'].loc[2022, 'expo_fob_musd'])} millones",
     "oro valor 2026": lambda d: f"US${es(oro(d, 2026).fob_musd)} millones, {es(oro(d, 2026).var_valor_pct)} % más",
-    "oro kilos 2026": lambda d: f"{es(abs(oro(d, 2026).var_volumen_pct))} % menos kilos",
-    "oro precio 2026": lambda d: f"subió {es(oro(d, 2026).var_precio_pct)} %",
-    "oro contra 2019": lambda d: (f"se multiplicó por {es(oro(d, 2026).fob_musd / oro(d, 2019).fob_musd)} y los kilos solo por "
-                                  f"{es(oro(d, 2026).miles_ton / oro(d, 2019).miles_ton)}"),
-    "italia": lambda d: (lambda t, p: f"US${es(t)} millones que le vendimos, US${es(p)} millones fueron oro")(
+    "oro precio y cantidad 2026": lambda d: (f"El precio por kilo subió {es(oro(d, 2026).var_precio_pct)} % y la cantidad "
+                                             f"{es(oro(d, 2026).var_volumen_pct)} %: de {es(oro(d, 2025).toneladas)} a "
+                                             f"{es(oro(d, 2026).toneladas)} toneladas"),
+    "oro en el resumen": lambda d: (f"subieron el precio por kilo ({es(oro(d, 2026).var_precio_pct)} %) y la cantidad "
+                                    f"({es(oro(d, 2026).var_volumen_pct)} %)"),
+    "oro contra 2019": lambda d: (f"se multiplicó por {es(oro(d, 2026).fob_musd / oro(d, 2019).fob_musd)}, el precio por "
+                                  f"{es(oro(d, 2026).usd_por_kilo / oro(d, 2019).usd_por_kilo)} y los kilos por "
+                                  f"{es(oro(d, 2026).toneladas / oro(d, 2019).toneladas)}"),
+    # Por qué no sirve el capítulo 71 completo: la mayoría de sus kilos no son de oro
+    "capítulo 71 sin oro": lambda d: (lambda k: f"casi {10 * (1 - oro(d, 2026).toneladas / 1000 / k):.0f} de cada 10 kilos no son oro")(
+        d["pv"].query("anio == 2026 and " + Q("capitulo", "71")).miles_ton.iloc[0]),
+    "italia": lambda d: (lambda t, p: f"US${es(t)} millones que le vendimos, US${es(p)} millones fueron oro y piedras preciosas")(
         d["destinos"].query("anio == 2026 and pais == 'ITA'").fob_musd.iloc[0],
         d["principal"].query("anio == 2026 and pais_nombre == 'Italia'").fob_musd.iloc[0]),
     "italia tercer puesto": lambda d: "tercer puesto" if d["destinos"].query("anio == 2026 and pais == 'ITA'").puesto.iloc[0] == 3 else "x",
@@ -140,3 +148,12 @@ def test_readme_en_ingles_tiene_las_mismas_cifras():
     numeros = set(re.findall(r"(?<![\w.,])\d{1,3}(?:\.\d{3})*,\d+(?![\d])", README))
     faltan = [n for n in numeros if n.replace(".", "X").replace(",", ".").replace("X", ",") not in en]
     assert len(numeros) > 25 and not faltan, faltan
+
+
+def test_el_oro_subio_por_precio_y_por_cantidad(d):
+    """La conclusión, no solo la cifra: si un día la cantidad baja, el README tiene que decir otra cosa."""
+    o = oro(d, 2026)
+    assert o.var_precio_pct > o.var_volumen_pct > 0
+    assert (1 + o.var_precio_pct / 100) * (1 + o.var_volumen_pct / 100) == pytest.approx(1 + o.var_valor_pct / 100, abs=1e-4)
+    for texto in (README, (RAIZ / "README.en.md").read_text(encoding="utf-8")):
+        assert "no por volumen.**" not in texto and "rather than volume" not in texto

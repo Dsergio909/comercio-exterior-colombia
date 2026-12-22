@@ -64,3 +64,36 @@ SELECT anio, capitulo, capitulo_nombre,
        registros
 FROM c
 ORDER BY anio, fob_musd DESC;
+
+-- Oro en bruto (subpartida 7108120000), mismos meses de cada año: valor, toneladas,
+-- precio por kilo y cuántos puntos aporta al crecimiento de las exportaciones.
+-- No sirve hacer esta cuenta con todo el capítulo 71: ahí el oro es casi todo el
+-- valor, pero la mayoría de los kilos son bisutería, plata y otros productos.
+-- Reserva del DANE: solo salen los años con 3 registros o más.
+CREATE OR REPLACE VIEW a_oro_bruto AS
+WITH v AS (
+    SELECT anio, sum(fob_usd) AS fob, sum(kilos_netos) AS kilos, count(*) AS registros
+    FROM v_expo
+    WHERE posar = '7108120000' AND mes <= (SELECT mes FROM a_ultimo_mes)
+    GROUP BY anio
+    HAVING count(*) >= 3
+),
+c AS (
+    SELECT v.*,
+           CASE WHEN lag(anio) OVER w = anio - 1 THEN lag(fob)   OVER w END AS fob_ant,
+           CASE WHEN lag(anio) OVER w = anio - 1 THEN lag(kilos) OVER w END AS kilos_ant
+    FROM v
+    WINDOW w AS (ORDER BY anio)
+)
+SELECT c.anio,
+       c.fob / 1e6                                                      AS fob_musd,
+       c.kilos / 1e3                                                    AS toneladas,
+       c.fob / nullif(c.kilos, 0)                                       AS usd_por_kilo,
+       100 * (c.fob / nullif(c.fob_ant, 0) - 1)                         AS var_valor_pct,
+       100 * (c.kilos / nullif(c.kilos_ant, 0) - 1)                     AS var_volumen_pct,
+       100 * ((c.fob / nullif(c.kilos, 0)) / nullif(c.fob_ant / nullif(c.kilos_ant, 0), 0) - 1) AS var_precio_pct,
+       100 * (c.fob - c.fob_ant) / 1e6 / nullif(t.expo_fob_musd, 0)     AS contribucion_pp,
+       c.registros
+FROM c
+LEFT JOIN a_anual_comparable t ON t.anio = c.anio - 1
+ORDER BY c.anio;

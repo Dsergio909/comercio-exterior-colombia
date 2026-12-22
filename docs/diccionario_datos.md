@@ -48,6 +48,7 @@ Columnas: `periodo` (primer día del mes), la dimensión, `fob_usd` (dólares FO
 | `a_departamento_producto_principal.csv` | departamento | capítulo principal en el último año |
 | `a_logistica_anual.csv` | año y vía | valor, toneladas, dólares por kilo, participación en valor y en peso |
 | `a_precio_volumen_capitulo.csv` | año y capítulo | variación de valor, de volumen y de precio por kilo |
+| `a_oro_bruto.csv` | año | solo oro en bruto (subpartida 7108120000): valor, toneladas, dólares por kilo, sus variaciones y los puntos que aporta al crecimiento |
 | `control_vs_boletin.csv` | cifra oficial | boletín, calculado, diferencia y enlace al boletín del DANE |
 | `control_calidad.csv` | chequeo | resultado (ok, aviso, error) y detalle |
 | `control_pais_dudoso.csv` | año | valor y porcentaje sin país confiable |
