@@ -115,5 +115,5 @@ python scripts/pipeline.py todo --muestra
 
 ## How I built it
 
-Claude (AI) wrote the code under my direction. I defined the question and the rules (no raw data or company information in public, every figure checked against the source, AI does not publish without my approval), downloaded the data, and approve each summary. The step-by-step log, including what was found and fixed in each review, is in [`REVISION.md`](REVISION.md).
+Claude (AI) wrote the code under my direction. I defined the question and the rules (no raw data or company information in public, every figure checked against the source, AI does not publish without my approval), downloaded the data, and approve each summary. The summary of what was reviewed, found and fixed is in [`REVISION.md`](REVISION.md).
 

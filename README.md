@@ -115,4 +115,4 @@ python scripts/pipeline.py todo --muestra
 
 ## Cómo lo hice
 
-El código lo escribió Claude (IA) bajo mi dirección. Yo definí la pregunta y las reglas (nada de datos crudos ni de empresas en público, cada cifra contra la fuente, la IA no publica sin mi aprobación), descargué los datos y apruebo cada resumen. El paso a paso, con lo que se encontró y se arregló en cada revisión, está en [`REVISION.md`](REVISION.md).
+El código lo escribió Claude (IA) bajo mi dirección. Yo definí la pregunta y las reglas (nada de datos crudos ni de empresas en público, cada cifra contra la fuente, la IA no publica sin mi aprobación), descargué los datos y apruebo cada resumen. El resumen de lo que se revisó, se encontró y se corrigió está en [`REVISION.md`](REVISION.md).
