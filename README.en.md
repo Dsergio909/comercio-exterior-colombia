@@ -107,16 +107,6 @@ python scripts/pipeline.py todo --muestra
 - Imports (catalogs 473 and 856) to show the trade balance. The schema is already set up; only the files are missing, about 2.1 GB.
 - Names for every subheading. Today 35 have a name (at 6 digits), including all that reach the top 20 in any year.
 
-## How to explain it in 2 minutes
-
-I wanted to know what Colombia exports and to whom, using official data rather than headlines. I downloaded DANE's microdata, 3.7 million records since 2019, and built the SQL load with checks that compare every total against the official bulletin. They match.
-
-The first thing I noticed is that the files are not as clean as they look. Number formatting changes from one month to another, one .zip file contains two duplicate months, and in 2024 a third of the value has no reliable destination country. If you do not check for this, you draw wrong conclusions, like thinking we sold much less to the United States in 2024.
-
-With clean data, I found three things. One: 2026 is up 13.3%, largely due to gold, which rose in price rather than volume. Two: coffee is worth much more per kilo than in 2019. Three: reliance on mining and energy dropped, although gold pushed it back up this year.
-
-I also automated it with n8n. One workflow checks every morning if DANE published new data and sends an alert. Another passes the monthly figures to an AI running on my PC, checks that it does not make up any numbers, and lets me approve the summary before publishing it. The idea is for AI to help, while a person has the final say.
-
 ## How I built it
 
 Claude (AI) wrote the code under my direction. I defined the question and the rules (no raw data or company information in public, every figure checked against the source, AI does not publish without my approval), downloaded the data, and approve each summary. The step-by-step log, including what was found and fixed in each review, is in [`REVISION.md`](REVISION.md).

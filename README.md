@@ -107,16 +107,6 @@ python scripts/pipeline.py todo --muestra
 - Importaciones (catálogos 473 y 856) para ver la balanza comercial. El esquema ya está preparado; faltan los archivos, unos 2,1 GB.
 - Nombres de todas las subpartidas. Hoy tienen nombre 35 (a 6 dígitos), entre ellas todas las que llegan a las 20 primeras de algún año.
 
-## Cómo explicarlo en 2 minutos
-
-Quería saber qué exporta Colombia y a quién, con datos oficiales y no con titulares. Bajé los microdatos del DANE, 3,7 millones de registros desde 2019, y armé la carga en SQL con controles que comparan cada total con el boletín oficial. Cuadran.
-
-Lo primero: me di cuenta de que los archivos no son tan limpios como parecen. El formato de los números cambia de un mes a otro, un .zip trae dos meses repetidos y en 2024 un tercio del valor viene sin un país de destino confiable. Si no lo revisas, sacas conclusiones equivocadas, como que a Estados Unidos le vendimos mucho menos en 2024.
-
-Con los datos limpios encontré tres cosas. Uno: 2026 va 13,3 % arriba, buena parte por el oro, que subió por precio y no por volumen. Dos: el café vale mucho más por kilo que en 2019. Tres: la dependencia de la minería y la energía bajó, aunque el oro la volvió a subir este año.
-
-Además lo automaticé con n8n. Un flujo revisa cada mañana si el DANE publicó algo nuevo y avisa. Otro le pasa las cifras del mes a una IA que corre en mi PC, revisa que no invente ningún número y me deja aprobar el resumen antes de publicarlo. La idea es que la IA ayude, pero que la última palabra la tenga una persona.
-
 ## Cómo lo hice
 
 El código lo escribió Claude (IA) bajo mi dirección. Yo definí la pregunta y las reglas (nada de datos crudos ni de empresas en público, cada cifra contra la fuente, la IA no publica sin mi aprobación), descargué los datos y apruebo cada resumen. El paso a paso, con lo que se encontró y se arregló en cada revisión, está en [`REVISION.md`](REVISION.md).
