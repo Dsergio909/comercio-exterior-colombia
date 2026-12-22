@@ -92,6 +92,8 @@ CASOS = {
     "oro precio y cantidad 2026": lambda d: (f"El precio por kilo subió {es(oro(d, 2026).var_precio_pct)} % y la cantidad "
                                              f"{es(oro(d, 2026).var_volumen_pct)} %: de {es(oro(d, 2025).toneladas)} a "
                                              f"{es(oro(d, 2026).toneladas)} toneladas"),
+    "oro 2021": lambda d: (f"en los mismos meses de 2021 salieron {es(oro(d, 2021).toneladas)} toneladas"
+                           if oro(d, 2025).toneladas < min(oro(d, a).toneladas for a in (2020, 2021, 2022, 2023, 2024)) else "x"),
     "oro en el resumen": lambda d: (f"subieron el precio por kilo ({es(oro(d, 2026).var_precio_pct)} %) y la cantidad "
                                     f"({es(oro(d, 2026).var_volumen_pct)} %)"),
     "oro contra 2019": lambda d: (f"se multiplicó por {es(oro(d, 2026).fob_musd / oro(d, 2019).fob_musd)}, el precio por "
